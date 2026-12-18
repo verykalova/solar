@@ -29,7 +29,7 @@ te gebruiken, namelijk 2023.
 
 
 
-## Run
+## run
 
 ga naar de home directory (solar) in de terminal en doe:
 ```
