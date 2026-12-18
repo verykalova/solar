@@ -87,7 +87,6 @@ in de header 'X-CSRF-Token' bij elke POST, PUT en DELETE van een ingelogde gebru
 `404` pagina niet gevonden · 
 `409` email bestaat · 
 `422` niet valide input of PVGIS heeft geen data voor de locatie ·
-`422` onverwerkbaar format: bijv. foute PVGIS coordinaten
 `502` bad gateway (PVGIS onbereikbaar)
 
 
