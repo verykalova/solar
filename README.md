@@ -18,7 +18,7 @@ aannames voor de berekeningen met de batterij:
 - verbruik wordt ingevuld door consultant. 1500 kWh/jaar voor een 1 persoons huis, 3100 kwh/jaar
 voor een huis met 5 of meer mensen. (bron: https://www.chargee.energy/en/blog/661/average-energy-consumption-netherlands-what-is-normal )
 - per uur per dag een vast gewicht gehangen aan hoeveel energie er doorheen de dag verbruikt wordt. 'S nachts weinig, piekje in de ochtend,
-'s middags weinig, piek s' avonds. Dan kan de gebruiker zelf het verbruik invoeren en wordt er berekend hoeveel van de opgewekte energie er wordt gebruikt
+'s middags weinig, piek 's avonds. Dan kan de gebruiker zelf het verbruik invoeren en wordt er berekend hoeveel van de opgewekte energie er wordt gebruikt
 op deze site.
 
 Op de pagina met de geschatte productie kan de hoeveelheid kWh verschillen, vanwege het gebruik van twee verschillende tools van PVGIS.
