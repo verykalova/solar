@@ -52,8 +52,18 @@ frontend:
 
 ## security keuzes
 
-- wachtwoorden worden met scrypt opgeslagen in de database.
-- een hash van de cookie token wordt opgeslagen.
+- Wachtwoorden worden als scrypt hash opgeslagen in de database met een willekeurige salt per gebruiker
+  (wachtwoord zelf wordt nooit opgeslagen).
+- Bij inloggen wordt een willekeurige token in een cookie gezet.
+In de database staat alleen de hash van de token, dus een gelekte database heeft geen bruikbare sessies.
+- Cookie: HttpOnly, dus niet leesbaar vanuit JavaScript. 'SameSite=Lax', niet meegestuurd bij de meeste cross-site requests.
+- CSRF: login, register en me geven een csrfToken terug. De server eist deze token
+in de header 'X-CSRF-Token' bij elke POST, PUT en DELETE van een ingelogde gebruiker.
+- Elke query op sites filtert op de ingelogde gebruiker.
+- Inloggen: bij een foute combinatie komt altijd dezelfde melding, ongeacht of het e-mailadres bestaat (alleen de reactietijd kan verschillen).
+- Geen rate limiting op inloggen.
+- Geen HTTPS in de container.
+
 
 ## status codes
 
@@ -61,13 +71,13 @@ frontend:
 - POST /api/login: success: 200, failure: 401.
 - POST /api/logout: success: 204, failure: - .
 - GET /api/me: success: 200, failure: 401.
-- GET /api/sites: success: 200, failure: 401, 403, 422.
-- POST /api/sites : success: 201, failure: 401, 403, 422 .
-- GET /api/sites/{id}: success: 200 , failure: 404 .
+- GET /api/sites: success: 200, failure: 401.
+- POST /api/sites : success: 201, failure: 401, 403, 422.
+- GET /api/sites/{id}: success: 200 , failure: 404.
 - PUT /api/sites/{id}: success: 200, failure: 404, 422.
-- DELETE /api/sites/{id}: success: 204 , failure: 404 .
+- DELETE /api/sites/{id}: success: 204 , failure: 404.
 - GET /api/sites/{id}/production: success: 200, failure: 422, 502 .
-- GET /api/sites/{id}/battery: success:200, failure: 422, 404, 522.
+- GET /api/sites/{id}/battery: success:200, failure: 422, 404, 502.
 
 `201` register/(create) app site · 
 `200` login/read/update · 
