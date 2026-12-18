@@ -41,14 +41,21 @@ Open http://localhost:8000. Data is in SQLlite in de container: (`/data/solar.db
 
 ## stack 
 backend:
-- FastAPI: snel framework.
-- SQLite: een goede optie voor test, om niet een grote database zoals bijvoorbeeld mongoDB op te zetten.
-- httpx voor het aanroepen van PVGIS.
+- FastAPI: requestdata wordt automatisch gevalideerd met pydantic en snel framework. Met 'Depends' zit de login-controle in een
+functie. 
+- SQLite: een bestand en geen aparte server. een goede optie voor test, om niet een grote database zoals bijvoorbeeld mongoDB op te zetten.
+- httpx: voor het aanroepen van PVGIS.
 
 frontend:
-- React.
-- file-based tanstack router. 
-- Mantine component library, makkelijk in gebruik.
+- React met Typescript: typen voor API-antwoorden.
+- file-based Tanstack Router: elke pagina is een bestand in 'src/routes/' en de URL volgt de mappenstructuur
+- Mantine: kant en klare component library, makkelijk in gebruik.
+
+build tooling:
+- Vite: snelle dev server met proxy naar backend. 
+- Docker: stap 1 bouwt de frontend, stap 2 is een python image met de backend. FastAPI bedient de frontend
+op een poort.
+- npm: met package-lock.json en npm ci zodat elke build dezelfde versies gebruikt.
 
 ## security keuzes
 
@@ -65,29 +72,7 @@ in de header 'X-CSRF-Token' bij elke POST, PUT en DELETE van een ingelogde gebru
 - Geen HTTPS in de container.
 
 
-## status codes
 
-- POST /api/register: succes: 201, failure: 409.
-- POST /api/login: success: 200, failure: 401.
-- POST /api/logout: success: 204, failure: - .
-- GET /api/me: success: 200, failure: 401.
-- GET /api/sites: success: 200, failure: 401.
-- POST /api/sites : success: 201, failure: 401, 403, 422.
-- GET /api/sites/{id}: success: 200 , failure: 404.
-- PUT /api/sites/{id}: success: 200, failure: 404, 422.
-- DELETE /api/sites/{id}: success: 204 , failure: 404.
-- GET /api/sites/{id}/production: success: 200, failure: 422, 502 .
-- GET /api/sites/{id}/battery: success:200, failure: 422, 404, 502.
-
-`201` register/(create) app site · 
-`200` login/read/update · 
-`204` logout/verwijder · 
-`401` geen geldige authenticatie ·
-`403` slechte CSRF token ·
-`404` pagina niet gevonden · 
-`409` email bestaat · 
-`422` niet valide input of PVGIS heeft geen data voor de locatie ·
-`502` bad gateway (PVGIS onbereikbaar)
 
 
 
