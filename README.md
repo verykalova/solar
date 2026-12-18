@@ -5,7 +5,7 @@ adviseurs kunnen inloggen, sites toevoegen, bewerken en verwijderen en de verwac
 Ook kunnen ze zien hoeveel de klant zelf zou gebruiken, met en zonder een batterij.
 
 
-# data en api vanuit PVGIS
+## data en api vanuit PVGIS
 
 voor het berekenen geen gebruik gemaakt van 'optimalangles' als parameter.
 
